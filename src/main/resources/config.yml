@@ -1,0 +1,81 @@
+# ============================================================
+#  DonutCore - config.yml      (all text uses MiniMessage)
+# ============================================================
+
+prefix: "<gradient:#ffb347:#ffcc33><bold>DONUT</bold></gradient> <dark_gray>»</dark_gray> "
+
+# How often (seconds) player data is flushed to disk
+autosave-seconds: 30
+
+economy:
+  starting-balance: 500
+
+shop:
+  title: "<gradient:#ffb347:#ffcc33><bold>Server Shop</bold></gradient>"
+  # Items sell for (buy price * ratio) unless the item has sell=<n> in shop.yml
+  sell-ratio: 0.30
+
+teleport:
+  warmup: 3                 # seconds (bypass: donutcore.bypass.warmup)
+  cancel-on-move: true
+  cancel-on-damage: true
+
+rtp:
+  gui: true                 # /rtp opens the dimension picker, false = overworld instantly
+  default-region: overworld
+  cooldown: 10              # seconds (bypass: donutcore.bypass.cooldown)
+  max-attempts: 25          # tries to find a safe spot before giving up
+  # Distances are measured from the world border centre and are clamped to the border.
+  regions:
+    overworld:
+      display: "<green><bold>Overworld</bold>"
+      world: world
+      icon: GRASS_BLOCK
+      slot: 11
+      min: 500
+      max: 10000
+    nether:
+      display: "<red><bold>The Nether</bold>"
+      world: world_nether
+      icon: NETHERRACK
+      slot: 13
+      min: 200
+      max: 3000
+    end:
+      display: "<light_purple><bold>The End</bold>"
+      world: world_the_end
+      icon: END_STONE
+      slot: 15
+      min: 1100
+      max: 4000
+
+tpa:
+  expire-seconds: 60
+
+homes:
+  default: 3                # extra homes: give donutcore.homes.<number> (e.g. donutcore.homes.10)
+  max-cap: 50
+
+ah:
+  max-listings: 5
+  duration-hours: 48
+  tax-percent: 5
+  min-price: 1
+  max-price: 1000000000000
+
+scoreboard:
+  enabled: true
+  update-ticks: 20
+  title: "<gradient:#ffb347:#ffcc33><bold>DONUT SMP</bold></gradient>"
+  # Placeholders: %player% %money% %kills% %deaths% %kdr% %playtime% %ping% %online%
+  lines:
+    - "<dark_gray><strikethrough>                      "
+    - " <gold>$ <white>Money <dark_gray>» <green>%money%"
+    - " <red>⚔ <white>Kills <dark_gray>» <yellow>%kills%"
+    - " <dark_red>☠ <white>Deaths <dark_gray>» <yellow>%deaths%"
+    - " <aqua>⌚ <white>Playtime <dark_gray>» <yellow>%playtime%"
+    - " <light_purple>⚡ <white>Ping <dark_gray>» <yellow>%ping%ms"
+    - " "
+    - " <gray>Online <dark_gray>» <white>%online%"
+    - "<dark_gray><strikethrough>                      "
+    - "<yellow>  play.yourserver.net"

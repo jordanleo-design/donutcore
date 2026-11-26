@@ -1,0 +1,98 @@
+name: DonutCore
+version: '${version}'
+main: com.donutcore.DonutCore
+api-version: '26.1'
+description: Donut-style SMP core - shop, sell, rtp, tpa, homes, auction house, economy, scoreboard
+authors: [DonutCore]
+
+commands:
+  shop:
+    description: Open the server shop
+    aliases: [buy, store]
+    usage: /shop [category]
+  sell:
+    description: Sell items (GUI, hand or all)
+    usage: /sell [hand|all]
+  worth:
+    description: Check what the item in your hand sells for
+    usage: /worth
+  bal:
+    description: Check your balance
+    aliases: [balance, money]
+    usage: /bal [player]
+  pay:
+    description: Send money to a player
+    usage: /pay <player> <amount>
+  baltop:
+    description: Richest players
+    aliases: [balancetop, topmoney]
+    usage: /baltop
+  eco:
+    description: Admin economy control
+    permission: donutcore.admin
+    usage: /eco <give|take|set> <player> <amount>
+  rtp:
+    description: Random teleport
+    aliases: [wild, randomtp]
+    usage: /rtp [overworld|nether|end]
+  tpa:
+    description: Request to teleport to a player
+    usage: /tpa <player>
+  tpahere:
+    description: Request a player to teleport to you
+    usage: /tpahere <player>
+  tpaccept:
+    description: Accept a teleport request
+    aliases: [tpyes]
+    usage: /tpaccept [player]
+  tpdeny:
+    description: Deny a teleport request
+    aliases: [tpno]
+    usage: /tpdeny [player]
+  tpcancel:
+    description: Cancel your outgoing teleport requests
+    usage: /tpcancel
+  tpatoggle:
+    description: Toggle receiving teleport requests
+    aliases: [tptoggle]
+    usage: /tpatoggle
+  sethome:
+    description: Set a home
+    usage: /sethome [name]
+  home:
+    description: Teleport to a home
+    usage: /home [name]
+  delhome:
+    description: Delete a home
+    usage: /delhome <name>
+  homes:
+    description: List your homes
+    usage: /homes
+  spawn:
+    description: Teleport to spawn
+    usage: /spawn
+  setspawn:
+    description: Set the spawn point
+    permission: donutcore.admin
+    usage: /setspawn
+  ah:
+    description: Auction house
+    aliases: [auction, auctionhouse]
+    usage: /ah [sell <price>|mine]
+  scoreboard:
+    description: Toggle the sidebar scoreboard
+    aliases: [sb]
+    usage: /scoreboard
+  donutcore:
+    description: Admin command
+    aliases: [dc]
+    permission: donutcore.admin
+    usage: /donutcore reload
+
+permissions:
+  donutcore.admin:
+    default: op
+  donutcore.bypass.warmup:
+    default: op
+  donutcore.bypass.cooldown:
+    default: op
